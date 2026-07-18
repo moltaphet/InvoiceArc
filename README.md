@@ -160,8 +160,19 @@ cd frontend
 cp .env.example .env.local
 # NEXT_PUBLIC_INVOICE_ARC_ADDRESS is pre-filled for the deploy above
 npm install
+npm run build   # must succeed (same command Vercel runs)
 npm run dev
 ```
+
+### Vercel
+
+| Setting | Value |
+| --- | --- |
+| **Root Directory** | `frontend` |
+| Framework | Next.js |
+| Build | `npm run build` |
+
+Do **not** gitignore `frontend/src/lib` — path aliases (`@/lib/*`) require those modules in the git clone Vercel builds from. The Foundry ignore is anchored as `/lib/` (repo root only).
 
 See [`frontend/README.md`](./frontend/README.md) for full docs.
 

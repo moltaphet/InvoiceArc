@@ -1,0 +1,16 @@
+{
+  "name": "invoicearc",
+  "version": "0.1.0",
+  "private": true,
+  "description": "InvoiceArc monorepo — Foundry contract + Next.js frontend",
+  "scripts": {
+    "dev": "npm run dev --prefix frontend",
+    "build": "npm run build --prefix frontend",
+    "start": "npm run start --prefix frontend",
+    "lint": "npm run lint --prefix frontend",
+    "typecheck": "npm run typecheck --prefix frontend"
+  },
+  "engines": {
+    "node": ">=18.18.0"
+  }
+}

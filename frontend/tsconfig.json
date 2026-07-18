@@ -13,19 +13,17 @@
     "isolatedModules": true,
     "jsx": "preserve",
     "incremental": true,
-    "plugins": [
-      {
-        "name": "next"
-      }
-    ],
-    // Required for path aliases — without baseUrl, @/ imports fail in many tools
+    "plugins": [{ "name": "next" }],
     "baseUrl": ".",
     "paths": {
-      // Single root alias is enough: @/lib/format → ./src/lib/format
-      // Do NOT add a second "@/lib/*" entry; it is redundant and can break resolution
       "@/*": ["./src/*"]
     }
   },
-  "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts"],
-  "exclude": ["node_modules"]
+  "include": [
+    "next-env.d.ts",
+    "src/**/*.ts",
+    "src/**/*.tsx",
+    ".next/types/**/*.ts"
+  ],
+  "exclude": ["node_modules", ".next"]
 }

@@ -1,15 +1,23 @@
-# Foundry
+# =============================================================================
+# InvoiceArc — repository gitignore
+# =============================================================================
+
+# Foundry artifacts (repo-root only)
 /cache/
 /out/
 /broadcast/
 
-# Dependencies
-# Anchored to repo root so it only ignores Foundry's lib/ — NOT frontend/src/lib/
+# Foundry dependency folder at REPO ROOT only.
+# IMPORTANT: pattern MUST be anchored with a leading slash.
+# An unanchored `lib/` rule also matches frontend/src/lib/ and will
+# silently omit the Next.js path-alias modules from git (Vercel then
+# fails with "Module not found: Can't resolve '@/lib/...'").
 /lib/
 
-# Environment
+# Environment secrets
 .env
 .env.local
+.env.*.local
 
 # IDE / OS
 .idea/
@@ -17,15 +25,19 @@
 *.swp
 *.swo
 .DS_Store
+Thumbs.db
 
 # Coverage / gas
 lcov.info
 gas-report.txt
 
-# Node / frontend
+# Node dependencies and build outputs (anywhere)
 node_modules/
-frontend/node_modules/
-frontend/.next/
-frontend/out/
+.next/
+out/
+.vercel/
+*.tsbuildinfo
+
+# Frontend local env (never commit secrets)
 frontend/.env.local
 frontend/.env*.local

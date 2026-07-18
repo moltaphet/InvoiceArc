@@ -11,6 +11,40 @@ Premium Next.js 14 (App Router) UI for **InvoiceArc** — on-chain invoices sett
 - **lucide-react**
 - Dark theme · Arc navy (`#0A2540`) · cyan accents
 
+## Structure
+
+```
+frontend/
+├── src/
+│   ├── app/                 # App Router pages
+│   ├── components/          # UI + wallet + invoice components
+│   ├── hooks/               # wagmi / contract hooks
+│   └── lib/                 # REQUIRED for @/lib/* path alias
+│       ├── utils.ts         # cn()
+│       ├── format.ts        # USDC helpers, errors
+│       ├── wagmi.ts         # wagmi config
+│       └── contracts/       # ABI + chain config
+├── package.json
+├── tsconfig.json            # baseUrl + paths: @/* → ./src/*
+├── next.config.mjs
+├── tailwind.config.ts
+└── vercel.json
+```
+
+Path alias (must stay in sync with imports):
+
+```json
+{
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": { "@/*": ["./src/*"] }
+  }
+}
+```
+
+`@/lib/format` → `src/lib/format.ts`  
+`@/lib/contracts/config` → `src/lib/contracts/config.ts`
+
 ## Deployed contract (Arc Testnet)
 
 | | |
@@ -47,9 +81,36 @@ NEXT_PUBLIC_ARC_RPC_URL=https://rpc.testnet.arc.network
 NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID=   # optional
 ```
 
-## Wallet (wagmi v2 + shadcn)
+## Vercel deployment
 
-Pure **wagmi + viem** stack. Custom shadcn connect dialog.
+**Critical:** set the Vercel project **Root Directory** to `frontend`.
+
+| Setting | Value |
+| --- | --- |
+| Framework Preset | Next.js |
+| Root Directory | `frontend` |
+| Build Command | `npm run build` (default) |
+| Install Command | `npm ci` or `npm install` (default) |
+| Output | default (do not override for Next.js) |
+
+Env vars (Production + Preview):
+
+- `NEXT_PUBLIC_INVOICE_ARC_ADDRESS`
+- `NEXT_PUBLIC_ARC_RPC_URL`
+- `NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID` (optional)
+
+If the monorepo Root Directory is left as `.` (repo root), the root `vercel.json` installs and builds via `npm --prefix frontend`. Prefer Root Directory = `frontend` for the standard Next.js pipeline.
+
+### Never gitignore `frontend/src/lib`
+
+The Foundry repo uses `/lib/` (anchored) for dependencies. An unanchored `lib/` rule also matches `frontend/src/lib/` and causes Vercel to fail with:
+
+```text
+Module not found: Can't resolve '@/lib/format'
+Module not found: Can't resolve '@/lib/contracts/config'
+```
+
+## Wallet (wagmi v2 + shadcn)
 
 | Piece | Path |
 | --- | --- |
@@ -60,11 +121,6 @@ Pure **wagmi + viem** stack. Custom shadcn connect dialog.
 | Network guard | `src/components/wallet/NetworkGuard.tsx` |
 | Config | `src/lib/wagmi.ts` + `src/lib/contracts/config.ts` |
 
-- **Chain**: Arc Testnet (`5042002`), native **USDC**
-- **Persistence**: cookie storage key `invoicearc.wallet`
-- **Wrong network**: banner + confirm dialog before switch
-- **UI**: truncated address, copy, USDC balance, disconnect
-
 ```ts
 import { useCreateInvoice, usePayInvoice, useGetInvoice } from "@/hooks/use-invoice-arc";
 ```
@@ -72,10 +128,11 @@ import { useCreateInvoice, usePayInvoice, useGetInvoice } from "@/hooks/use-invo
 ## Scripts
 
 ```bash
-npm run dev      # development
-npm run build    # production build
-npm run start    # serve production
-npm run lint     # ESLint
+npm run dev        # development
+npm run build      # production build (must succeed on Vercel)
+npm run start      # serve production
+npm run lint       # ESLint
+npm run typecheck  # tsc --noEmit
 ```
 
 ## Design notes

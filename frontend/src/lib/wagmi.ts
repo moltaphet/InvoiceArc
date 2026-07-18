@@ -18,11 +18,7 @@ const appMetadata = {
 };
 
 /**
- * SSR-safe storage.
- * Always use cookieStorage at config creation time so server and client share
- * the same storage adapter shape. Client also writes to localStorage via a
- * thin wrapper after mount if needed — but cookieStorage alone is enough for
- * reconnect and avoids `typeof window` branching during module init.
+ * SSR-safe storage via cookies so server and client share the same adapter shape.
  */
 const storage = createStorage({
   key: "invoicearc.wallet",

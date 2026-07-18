@@ -37,6 +37,7 @@ export function mapInvoice(raw: {
   };
 }
 
+/** Format native USDC (18 decimals) for display. */
 export function formatUsdc(amount: bigint, fractionDigits = 2): string {
   const value = Number(formatUnits(amount, 18));
   return value.toLocaleString(undefined, {
@@ -45,6 +46,7 @@ export function formatUsdc(amount: bigint, fractionDigits = 2): string {
   });
 }
 
+/** Parse a human USDC amount string into wei (18 decimals). */
 export function parseUsdc(value: string): bigint {
   const cleaned = value.trim().replace(/,/g, "");
   if (!cleaned || Number.isNaN(Number(cleaned))) {
@@ -75,7 +77,7 @@ export function absolutePayUrl(id: string | number | bigint): string {
   return `${window.location.origin}${payInvoicePath(id)}`;
 }
 
-/** Human-readable contract custom errors. */
+/** Human-readable contract custom errors and wallet rejections. */
 export function friendlyError(err: unknown): string {
   const message =
     err instanceof Error
@@ -106,6 +108,8 @@ export function friendlyError(err: unknown): string {
     if (message.includes(key)) return value;
   }
 
-  if (message.length > 140) return "Transaction failed. Check wallet and try again.";
+  if (message.length > 140) {
+    return "Transaction failed. Check wallet and try again.";
+  }
   return message;
 }
