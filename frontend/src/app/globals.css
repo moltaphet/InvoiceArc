@@ -1,0 +1,178 @@
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+/*
+  InvoiceArc design tokens
+  -------------------------
+  Deep navy #0A2540  |  Deep void #050d18
+  Electric cyan #22D3EE  |  Arc blue #3B82F6
+*/
+
+@layer base {
+  :root {
+    --arc-deep: #050d18;
+    --arc-navy: #0a2540;
+    --arc-navy-mid: #0f3358;
+    --arc-cyan: #22d3ee;
+    --arc-blue: #3b82f6;
+    --arc-glow: rgba(34, 211, 238, 0.35);
+
+    --background: 210 60% 4%;
+    --foreground: 210 40% 98%;
+    --card: 210 50% 8%;
+    --card-foreground: 210 40% 98%;
+    --popover: 210 50% 8%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 189 94% 53%;
+    --primary-foreground: 210 60% 6%;
+    --secondary: 210 40% 14%;
+    --secondary-foreground: 210 40% 96%;
+    --muted: 210 35% 14%;
+    --muted-foreground: 210 15% 65%;
+    --accent: 210 40% 16%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 72% 51%;
+    --border: 210 30% 18%;
+    --input: 210 30% 18%;
+    --ring: 189 94% 53%;
+    --radius: 0.75rem;
+  }
+
+  .dark {
+    --background: 210 60% 4%;
+    --foreground: 210 40% 98%;
+    --card: 210 50% 8%;
+    --card-foreground: 210 40% 98%;
+    --popover: 210 50% 8%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 189 94% 53%;
+    --primary-foreground: 210 60% 6%;
+    --secondary: 210 40% 14%;
+    --secondary-foreground: 210 40% 96%;
+    --muted: 210 35% 14%;
+    --muted-foreground: 210 15% 65%;
+    --accent: 210 40% 16%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 62% 50%;
+    --border: 210 30% 18%;
+    --input: 210 30% 18%;
+    --ring: 189 94% 53%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    @apply scroll-smooth antialiased;
+  }
+
+  body {
+    @apply min-h-screen bg-[var(--arc-deep)] text-foreground;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -20%, rgba(34, 211, 238, 0.12), transparent),
+      radial-gradient(ellipse 60% 40% at 100% 0%, rgba(59, 130, 246, 0.1), transparent),
+      radial-gradient(ellipse 50% 30% at 0% 100%, rgba(10, 37, 64, 0.8), transparent);
+    background-attachment: fixed;
+  }
+
+  ::selection {
+    background: rgba(34, 211, 238, 0.3);
+    color: white;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply border border-white/10 bg-white/[0.04] shadow-xl shadow-black/20 backdrop-blur-xl;
+  }
+
+  .invoice-glass {
+    background:
+      linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.07) 0%,
+        rgba(255, 255, 255, 0.02) 50%,
+        rgba(34, 211, 238, 0.04) 100%
+      );
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow:
+      0 0 0 1px rgba(34, 211, 238, 0.05) inset,
+      0 20px 50px -20px rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(20px);
+  }
+
+  .btn-arc {
+    @apply bg-gradient-to-r from-cyan-400 to-blue-500 text-[var(--arc-deep)] transition;
+    @apply hover:from-cyan-300 hover:to-blue-400 hover:shadow-[0_0_28px_-4px_rgba(34,211,238,0.55)];
+    @apply active:scale-[0.98];
+  }
+
+  .arc-grid {
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, black, transparent);
+  }
+
+  .fade-up {
+    animation: fadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .fade-up-delay-1 {
+    animation: fadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+  }
+
+  .fade-up-delay-2 {
+    animation: fadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
+  }
+
+  .fade-up-delay-3 {
+    animation: fadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.3s both;
+  }
+
+  .float-slow {
+    animation: float 8s ease-in-out infinite;
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fade-up,
+  .fade-up-delay-1,
+  .fade-up-delay-2,
+  .fade-up-delay-3,
+  .float-slow {
+    animation: none !important;
+  }
+}
